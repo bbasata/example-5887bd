@@ -28,7 +28,7 @@ jobs:
         run: |
           GOTOOLCHAIN=local go version
 
-          go install honnef.co/go/tools/cmd/staticcheck@0.7.0
+          go install honnef.co/go/tools/cmd/staticcheck@v0.7.0
           staticcheck  -version
           staticcheck -debug.version
           go version
