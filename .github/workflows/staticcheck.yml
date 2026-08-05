@@ -27,9 +27,11 @@ jobs:
       - name: Go
         run: |
           GOTOOLCHAIN=local go version
-          go tool honnef.co/go/tools/cmd/staticcheck -version
-          go tool honnef.co/go/tools/cmd/staticcheck -debug.version
+
+          go install honnef.co/go/tools/cmd/staticcheck@0.7.0
+          staticcheck  -version
+          staticcheck -debug.version
           go version
           go env
 
-          go tool honnef.co/go/tools/cmd/staticcheck golang.org/x/term
+          staticcheck golang.org/x/term
